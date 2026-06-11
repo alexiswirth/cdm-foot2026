@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Navigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext.jsx'
 import { GROUP_MATCHES, KNOCKOUT_MATCHES, GROUPS, SPECIAL_BETS } from '../data/worldcup.js'
 import Flag from '../components/Flag.jsx'
@@ -125,8 +126,12 @@ function SpecialResultRow({ bet, currentResult, onSave }) {
 }
 
 export default function Admin() {
-  const { results, setMatchResult, setSpecialResult, clearAllData } = useApp()
+  const { currentUser, results, setMatchResult, setSpecialResult, clearAllData } = useApp()
   const [activeSection, setActiveSection] = useState('groups')
+
+  if (!currentUser || currentUser.username !== 'AlexisW') {
+    return <Navigate to="/" replace />
+  }
 
   const matchResults = results?.matches || {}
   const specialResults = results?.special || {}
