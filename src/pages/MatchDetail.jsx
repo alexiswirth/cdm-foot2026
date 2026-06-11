@@ -46,12 +46,12 @@ export default function MatchDetail() {
   const awayDisplay = match.away === 'TBD' ? 'À déterminer' : match.away
   const groupInfo = match.group ? `${GROUPS[match.group]?.name} · Journée ${match.matchday}` : match.phase
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault(); setError('')
     const h = parseInt(homeScore, 10), a = parseInt(awayScore, 10)
     if (isNaN(h) || isNaN(a) || h < 0 || a < 0) { setError('Scores invalides (0 ou plus).'); return }
-    placeBet(id, h, a)
-    setTimeout(() => navigate('/matchs'), 800)
+    await placeBet(id, h, a)
+    navigate('/matchs')
   }
 
   const pointsConfig = {

@@ -1,12 +1,16 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext.jsx'
 import { ALL_MATCHES, SPECIAL_BETS } from '../data/worldcup.js'
 
 export default function Home() {
   const { currentUser, bets, results, getLeaderboard } = useApp()
+  const [leaderboard, setLeaderboard] = useState([])
 
-  const leaderboard = getLeaderboard()
+  useEffect(() => {
+    getLeaderboard().then(setLeaderboard)
+  }, [getLeaderboard, results])
+
   const top3 = leaderboard.slice(0, 3)
   const totalMatchesWithResult = Object.keys(results?.matches || {}).length
 

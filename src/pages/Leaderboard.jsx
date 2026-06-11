@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { useApp } from '../context/AppContext.jsx'
 import { ALL_MATCHES } from '../data/worldcup.js'
 
@@ -11,7 +11,12 @@ const MEDALS = ['🥇', '🥈', '🥉']
 
 export default function Leaderboard() {
   const { getLeaderboard, currentUser, results } = useApp()
-  const leaderboard = getLeaderboard()
+  const [leaderboard, setLeaderboard] = useState([])
+
+  useEffect(() => {
+    getLeaderboard().then(setLeaderboard)
+  }, [getLeaderboard, results])
+
   const totalMatchesWithResults = Object.keys(results?.matches || {}).length
   const maxPts = leaderboard[0]?.points || 1
 
