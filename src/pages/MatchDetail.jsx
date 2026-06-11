@@ -47,7 +47,7 @@ export default function MatchDetail() {
   const groupInfo = match.group ? `${GROUPS[match.group]?.name} · Journée ${match.matchday}` : match.phase
 
   function handleSubmit(e) {
-    e.preventDefault(); setError(''); setSaved(false)
+    e.preventDefault(); setError('')
     const h = parseInt(homeScore, 10), a = parseInt(awayScore, 10)
     if (isNaN(h) || isNaN(a) || h < 0 || a < 0) { setError('Scores invalides (0 ou plus).'); return }
     placeBet(id, h, a)
