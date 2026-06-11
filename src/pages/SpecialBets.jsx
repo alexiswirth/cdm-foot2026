@@ -21,10 +21,10 @@ function SpecialBetCard({ bet, userAnswer, correctAnswer, onSave, isLoggedIn }) 
   const isCorrect = isResolved && userAnswer &&
     userAnswer.trim().toLowerCase() === correctAnswer.trim().toLowerCase()
 
-  function handleSave(e) {
+  async function handleSave(e) {
     e.preventDefault()
     if (!value.trim()) return
-    onSave(bet.id, value.trim())
+    await onSave(bet.id, value.trim())
     setSaved(true)
     setTimeout(() => setSaved(false), 2500)
   }

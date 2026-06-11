@@ -13,12 +13,12 @@ function MatchResultRow({ match, currentResult, onSave }) {
   const [error, setError] = useState('')
   const locked = !!currentResult
 
-  function handleSave(e) {
+  async function handleSave(e) {
     e.preventDefault()
     if (locked) return
     const h = parseInt(home, 10), a = parseInt(away, 10)
     if (isNaN(h) || isNaN(a) || h < 0 || a < 0) { setError('Scores invalides'); return }
-    const result = onSave(match.id, h, a)
+    const result = await onSave(match.id, h, a)
     if (result?.ok === false) { setError(result.error); return }
     setSaved(true); setError('')
     setTimeout(() => setSaved(false), 2000)
@@ -84,10 +84,10 @@ function SpecialResultRow({ bet, currentResult, onSave }) {
   const [error, setError] = useState('')
   const locked = !!currentResult
 
-  function handleSave(e) {
+  async function handleSave(e) {
     e.preventDefault()
     if (locked || !value.trim()) return
-    const result = onSave(bet.id, value.trim())
+    const result = await onSave(bet.id, value.trim())
     if (result?.ok === false) { setError(result.error); return }
     setSaved(true); setError('')
     setTimeout(() => setSaved(false), 2000)
@@ -258,11 +258,7 @@ export default function Admin() {
                     Supprime définitivement tous les comptes, paris et résultats. Irréversible.
                   </p>
                   <button
-                    onClick={() => {
-                      if (window.confirm('Êtes-vous sûr ? Cette action supprime TOUTES les données de façon irréversible.')) {
-                        clearAllData()
-                      }
-                    }}
+                    onClick={clearAllData}
                     className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-display font-bold uppercase tracking-wide rounded-xl transition-colors text-sm"
                   >
                     🗑️ Tout réinitialiser

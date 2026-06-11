@@ -16,7 +16,7 @@ export default function Login() {
 
   async function handleLogin(e) {
     e.preventDefault(); setError(''); setLoading(true)
-    const result = login(username, password)
+    const result = await login(username, password)
     setLoading(false)
     if (result.ok) navigate('/'); else setError(result.error)
   }
@@ -25,7 +25,7 @@ export default function Login() {
     e.preventDefault(); setError('')
     if (password.length < 3) { setError('Mot de passe trop court (3 caractères minimum).'); return }
     setLoading(true)
-    const result = register(username, password)
+    const result = await register(username, password)
     setLoading(false)
     if (result.ok) navigate('/'); else setError(result.error)
   }
