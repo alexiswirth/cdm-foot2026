@@ -10,6 +10,7 @@ import SpecialBets from './pages/SpecialBets.jsx'
 import Leaderboard from './pages/Leaderboard.jsx'
 import Groups from './pages/Groups.jsx'
 import Admin from './pages/Admin.jsx'
+import Live from './pages/Live.jsx'
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
               <Route path="/groupes" element={<Groups />} />
               <Route path="/classement" element={<Leaderboard />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/live" element={<Live />} />
             </Routes>
           </main>
         </div>
