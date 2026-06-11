@@ -8,14 +8,16 @@ const NAV_LINKS = [
   { to: '/groupes',       label: 'Groupes' },
   { to: '/paris-speciaux',label: 'Paris Spéciaux' },
   { to: '/classement',    label: 'Classement' },
-  { to: '/admin',         label: 'Admin' },
 ]
+
+const ADMIN_LINK = { to: '/admin', label: 'Admin' }
 
 export default function Navbar() {
   const { currentUser, logout } = useApp()
   const navigate = useNavigate()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const isAdmin = currentUser?.username === 'AlexisW'
 
   function handleLogout() {
     logout()
@@ -46,7 +48,7 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
+            {[...NAV_LINKS, ...(isAdmin ? [ADMIN_LINK] : [])].map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
@@ -101,7 +103,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="md:hidden bg-pitch-900 border-t border-white/10 px-4 py-3 space-y-1">
-          {NAV_LINKS.map((link) => (
+          {[...NAV_LINKS, ...(isAdmin ? [ADMIN_LINK] : [])].map((link) => (
             <Link
               key={link.to}
               to={link.to}
