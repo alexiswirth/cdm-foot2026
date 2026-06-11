@@ -21,7 +21,6 @@ export default function MatchDetail() {
   const match = ALL_MATCHES.find(m => m.id === id)
   const [homeScore, setHomeScore] = useState('')
   const [awayScore, setAwayScore] = useState('')
-  const [saved, setSaved] = useState(false)
   const [error, setError] = useState('')
 
   const result = results?.matches?.[id] || null
@@ -51,8 +50,8 @@ export default function MatchDetail() {
     e.preventDefault(); setError(''); setSaved(false)
     const h = parseInt(homeScore, 10), a = parseInt(awayScore, 10)
     if (isNaN(h) || isNaN(a) || h < 0 || a < 0) { setError('Scores invalides (0 ou plus).'); return }
-    placeBet(id, h, a); setSaved(true)
-    setTimeout(() => setSaved(false), 2500)
+    placeBet(id, h, a)
+    setTimeout(() => navigate('/matchs'), 800)
   }
 
   const pointsConfig = {
@@ -196,11 +195,6 @@ export default function MatchDetail() {
                   {error && (
                     <div className="flex items-center gap-2 px-4 py-2.5 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400 text-sm mb-3">
                       ⚠ {error}
-                    </div>
-                  )}
-                  {saved && (
-                    <div className="flex items-center gap-2 px-4 py-2.5 bg-accent/10 border border-accent/30 rounded-xl text-accent text-sm mb-3">
-                      ✅ Pari enregistré !
                     </div>
                   )}
 
