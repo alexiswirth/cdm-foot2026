@@ -117,7 +117,9 @@ export function AppProvider({ children }) {
   }, [bets])
 
   const isMatchLocked = useCallback((matchId) => {
-    return !!results.matches?.[matchId]
+    if (results.matches?.[matchId]) return true
+    const match = ALL_MATCHES.find(m => m.id === matchId)
+    return !!(match?.kickoff && new Date() >= new Date(match.kickoff))
   }, [results])
 
   const placeBet = useCallback(async (matchId, home, away) => {

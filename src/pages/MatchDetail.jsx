@@ -45,6 +45,9 @@ export default function MatchDetail() {
   const homeDisplay = match.home === 'TBD' ? 'À déterminer' : match.home
   const awayDisplay = match.away === 'TBD' ? 'À déterminer' : match.away
   const groupInfo = match.group ? `${GROUPS[match.group]?.name} · Journée ${match.matchday}` : match.phase
+  const kickoffDisplay = match.kickoff
+    ? new Date(match.kickoff).toLocaleString('fr-FR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+    : null
 
   async function handleSubmit(e) {
     e.preventDefault(); setError('')
@@ -75,8 +78,11 @@ export default function MatchDetail() {
 
         {/* Match header card */}
         <div className="glass rounded-2xl overflow-hidden shadow-glass mb-5">
-          <div className="px-4 py-2 bg-white/5 border-b border-white/10 text-center">
+          <div className="px-4 py-2 bg-white/5 border-b border-white/10 text-center flex items-center justify-center gap-3">
             <span className="text-xs font-display font-bold text-gray-400 uppercase tracking-widest">{groupInfo}</span>
+            {kickoffDisplay && (
+              <span className="text-xs text-gray-500">· {kickoffDisplay}</span>
+            )}
           </div>
 
           <div className="px-6 py-8">
@@ -135,7 +141,7 @@ export default function MatchDetail() {
 
         {locked && !userBet && (
           <div className="glass rounded-2xl p-5 mb-5 text-gray-500 text-sm flex items-center gap-2">
-            <span>🔒</span> Ce match est terminé — vous n'aviez pas placé de pari.
+            <span>🔒</span> {result ? "Ce match est terminé — vous n'aviez pas placé de pari." : "Ce match a déjà commencé — il n'est plus possible de parier."}
           </div>
         )}
 

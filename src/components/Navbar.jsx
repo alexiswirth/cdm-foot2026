@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext.jsx'
 
 const NAV_LINKS = [
   { to: '/',              label: 'Accueil' },
+  { to: '/live',          label: '🔴 Live' },
   { to: '/matchs',        label: 'Matchs' },
   { to: '/groupes',       label: 'Groupes' },
   { to: '/paris-speciaux',label: 'Paris Spéciaux' },

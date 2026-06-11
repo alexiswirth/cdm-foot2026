@@ -10,6 +10,10 @@ function MatchRow({ match, result, userBet }) {
   const locked = !!result
   const hasBet = !!userBet
   const isTBD = match.home === 'TBD' || match.away === 'TBD'
+  const started = !locked && match.kickoff && new Date() >= new Date(match.kickoff)
+  const kickoffTime = match.kickoff
+    ? new Date(match.kickoff).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+    : null
 
   const homeLabel = match.home === 'TBD' ? '?' : match.home
   const awayLabel = match.away === 'TBD' ? '?' : match.away
@@ -38,12 +42,23 @@ function MatchRow({ match, result, userBet }) {
             <span className="text-gray-500 text-xs">–</span>
             <span className="score-badge text-accent text-sm">{result.away}</span>
           </div>
+        ) : started ? (
+          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-bold bg-red-500/20 border border-red-500/40 text-red-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse inline-block" />
+            Live
+          </div>
         ) : hasBet ? (
-          <div className="inline-flex items-center gap-1 bg-blue-500/10 border border-blue-500/30 rounded-lg px-2 py-1">
-            <span className="score-badge text-blue-400 text-xs">{userBet.home}–{userBet.away}</span>
+          <div className="flex flex-col items-center gap-0.5">
+            <div className="inline-flex items-center gap-1 bg-blue-500/10 border border-blue-500/30 rounded-lg px-2 py-0.5">
+              <span className="score-badge text-blue-400 text-xs">{userBet.home}–{userBet.away}</span>
+            </div>
+            {kickoffTime && <span className="text-gray-600 text-[10px]">{kickoffTime}</span>}
           </div>
         ) : (
-          <div className="text-gray-600 text-sm font-display">vs</div>
+          <div className="flex flex-col items-center gap-0.5">
+            <div className="text-gray-600 text-sm font-display">vs</div>
+            {kickoffTime && <span className="text-gray-600 text-[10px]">{kickoffTime}</span>}
+          </div>
         )}
       </div>
 
