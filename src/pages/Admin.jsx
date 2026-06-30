@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext.jsx'
 import { GROUP_MATCHES, KNOCKOUT_MATCHES, GROUPS, SPECIAL_BETS } from '../data/worldcup.js'
 import Flag from '../components/Flag.jsx'
 
-const PHASE_ORDER = ['Huitièmes de finale', 'Quarts de finale', 'Demi-finales', 'Petite finale', 'Finale']
+const PHASE_ORDER = ['16e de finale', 'Quarts de finale', 'Demi-finales', 'Petite finale', 'Finale']
 
 function MatchResultRow({ match, currentResult, onSave }) {
   const [home, setHome] = useState('')
