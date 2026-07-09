@@ -206,10 +206,10 @@ export const KNOCKOUT_MATCHES = [
   { id: 'Q7',  phase: 'Huitièmes de finale', label: 'Q7',  home: 'Argentine',   away: 'Égypte',     kickoff: '2026-07-07T16:00:00Z' },
   { id: 'Q8',  phase: 'Huitièmes de finale', label: 'Q8',  home: 'Suisse',      away: 'Colombie',   kickoff: '2026-07-07T20:00:00Z' },
   // Quarts de finale
-  { id: 'S1',  phase: 'Quarts de finale',    label: 'S1',  home: 'TBD', away: 'TBD' },
-  { id: 'S2',  phase: 'Quarts de finale',    label: 'S2',  home: 'TBD', away: 'TBD' },
-  { id: 'S3',  phase: 'Quarts de finale',    label: 'S3',  home: 'TBD', away: 'TBD' },
-  { id: 'S4',  phase: 'Quarts de finale',    label: 'S4',  home: 'TBD', away: 'TBD' },
+  { id: 'S1',  phase: 'Quarts de finale',    label: 'S1',  home: 'France',    away: 'Maroc',      kickoff: '2026-07-09T20:00:00Z' },
+  { id: 'S2',  phase: 'Quarts de finale',    label: 'S2',  home: 'Espagne',   away: 'Belgique',   kickoff: '2026-07-10T19:00:00Z' },
+  { id: 'S3',  phase: 'Quarts de finale',    label: 'S3',  home: 'Norvège',   away: 'Angleterre', kickoff: '2026-07-11T21:00:00Z' },
+  { id: 'S4',  phase: 'Quarts de finale',    label: 'S4',  home: 'Argentine', away: 'Suisse',     kickoff: '2026-07-12T01:00:00Z' },
   // Demi-finales
   { id: 'D1',  phase: 'Demi-finales',        label: 'D1',  home: 'TBD', away: 'TBD' },
   { id: 'D2',  phase: 'Demi-finales',        label: 'D2',  home: 'TBD', away: 'TBD' },
