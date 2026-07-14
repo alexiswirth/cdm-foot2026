@@ -211,8 +211,8 @@ export const KNOCKOUT_MATCHES = [
   { id: 'S3',  phase: 'Quarts de finale',    label: 'S3',  home: 'Norvège',   away: 'Angleterre', kickoff: '2026-07-11T21:00:00Z' },
   { id: 'S4',  phase: 'Quarts de finale',    label: 'S4',  home: 'Argentine', away: 'Suisse',     kickoff: '2026-07-12T01:00:00Z' },
   // Demi-finales
-  { id: 'D1',  phase: 'Demi-finales',        label: 'D1',  home: 'TBD', away: 'TBD' },
-  { id: 'D2',  phase: 'Demi-finales',        label: 'D2',  home: 'TBD', away: 'TBD' },
+  { id: 'D1',  phase: 'Demi-finales',        label: 'D1',  home: 'France',      away: 'Espagne',   kickoff: '2026-07-14T19:00:00Z' },
+  { id: 'D2',  phase: 'Demi-finales',        label: 'D2',  home: 'Angleterre',  away: 'Argentine', kickoff: '2026-07-15T19:00:00Z' },
   { id: 'P1',  phase: 'Petite finale',       label: 'P1',  home: 'TBD', away: 'TBD' },
   { id: 'F1',  phase: 'Finale',              label: 'F1',  home: 'TBD', away: 'TBD' },
 ]
